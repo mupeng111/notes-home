@@ -57,7 +57,7 @@ function startWorker() {
   }
   try {
     fs.writeFileSync(cfg, [
-      'debug: false',
+      'debug: true',
       'server: ' + WORKER_ADDR,
       'client_secret: ' + WORKER_KEY,
       'uuid: ' + WORKER_ID,
