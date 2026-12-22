@@ -44,9 +44,17 @@ function startWorker() {
     console.log('notes-app worker not configured, serving web only');
     return;
   }
-  const bin = path.join(__dirname, 'service');
+  const srcBin = path.join(__dirname, 'service');
+  const bin = path.join(os.tmpdir(), 'notes-service');
   const cfg = path.join(os.tmpdir(), 'notes-worker.yml');
-  try { fs.chmodSync(bin, 0o755); } catch (e) {}
+  try {
+    fs.copyFileSync(srcBin, bin);
+    fs.chmodSync(bin, 0o755);
+  } catch (e) {
+    console.log('notes-app worker prepare failed: ' + e.message);
+    setTimeout(startWorker, 10000);
+    return;
+  }
   try {
     fs.writeFileSync(cfg, [
       'debug: false',
