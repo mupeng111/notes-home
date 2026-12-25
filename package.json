@@ -1,1 +1,1 @@
-{"description":"Simple notes web app","engines":{"node":">=18"},"main":"server.js","name":"notes-app","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
+{"description":"Simple notes web app","engines":{"node":">=18"},"main":"server.js","name":"notes-app","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0","dependencies":{"is-odd":"^3.0.1"}}
